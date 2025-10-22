@@ -1,0 +1,108 @@
+Using Ollama with Python
+
+The Ollama Python library provides a simple interface for interacting with local language models. It offers both synchronous and asynchronous APIs for various operations.
+
+Installation:
+pip install ollama
+
+Basic Usage:
+
+1. Generating Text
+Use ollama.generate() for simple text generation:
+
+import ollama
+
+response = ollama.generate(
+    model='llama3.2',
+    prompt='Write a haiku about coding'
+)
+print(response['response'])
+
+2. Chat Interface
+Use ollama.chat() for conversation with message history:
+
+messages = [
+    {'role': 'user', 'content': 'Hello!'},
+]
+
+response = ollama.chat(model='llama3.2', messages=messages)
+
+3. Streaming Responses
+Enable streaming for real-time output:
+
+stream = ollama.generate(
+    model='llama3.2',
+    prompt='Tell me a story',
+    stream=True
+)
+
+for chunk in stream:
+    print(chunk['response'], end='', flush=True)
+
+4. Creating Embeddings
+Generate vector embeddings for text:
+
+embedding = ollama.embeddings(
+    model='nomic-embed-text',
+    prompt='Your text here'
+)
+
+5. Model Management
+List, pull, and delete models programmatically:
+
+# List available models
+models = ollama.list()
+
+# Pull a new model
+ollama.pull('llama3.2')
+
+# Delete a model
+ollama.delete('model-name')
+
+Advanced Features:
+
+Custom Parameters:
+Control generation with parameters like temperature, top_p, and top_k:
+
+response = ollama.generate(
+    model='llama3.2',
+    prompt='Your prompt',
+    options={
+        'temperature': 0.7,
+        'top_p': 0.9,
+        'num_predict': 100
+    }
+)
+
+JSON Mode:
+Force structured output:
+
+response = ollama.generate(
+    model='llama3.2',
+    prompt='Extract data as JSON',
+    format='json'
+)
+
+Keep Models in Memory:
+Improve response time by keeping models loaded:
+
+ollama.generate(
+    model='llama3.2',
+    prompt='Your prompt',
+    keep_alive='5m'  # Keep loaded for 5 minutes
+)
+
+Error Handling:
+Always handle potential errors when working with models:
+
+try:
+    response = ollama.generate(model='llama3.2', prompt='Hello')
+except ollama.ResponseError as e:
+    print(f'Error: {e.error}')
+
+Best Practices:
+- Use streaming for long responses to improve user experience
+- Implement proper error handling for production applications
+- Choose appropriate temperature values based on use case
+- Monitor memory usage when running large models
+- Keep models in memory for frequently used applications
